@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Diabetes Prediction</h1>
+        <form action="{{ url_for('predict_datapoint') }}" method="POST">
+            <div class="form-group">
+                <label for="Pregnancies">Pregnancies</label>
+                <input type="number" step="1" name="Pregnancies" id="Pregnancies" placeholder="e.g., 2" required>
+            </div>
+            <div class="form-group">
+                <label for="Glucose">Glucose</label>
+                <input type="number" step="any" name="Glucose" id="Glucose" placeholder="e.g., 120" required>
+            </div>
+            <div class="form-group">
+                <label for="BloodPressure">Blood Pressure</label>
+                <input type="number" step="any" name="BloodPressure" id="BloodPressure" placeholder="e.g., 70" required>
+            </div>
+            <div class="form-group">
+                <label for="SkinThickness">Skin Thickness</label>
+                <input type="number" step="any" name="SkinThickness" id="SkinThickness" placeholder="e.g., 20" required>
+            </div>
+            <div class="form-group">
+                <label for="Insulin">Insulin</label>
+                <input type="number" step="any" name="Insulin" id="Insulin" placeholder="e.g., 79" required>
+            </div>
+            <div class="form-group">
+                <label for="BMI">BMI</label>
+                <input type="number" step="any" name="BMI" id="BMI" placeholder="e.g., 25.5" required>
+            </div>
+            <div class="form-group">
+                <label for="DiabetesPedigreeFunction">Diabetes Pedigree Function</label>
+                <input type="number" step="any" name="DiabetesPedigreeFunction" id="DiabetesPedigreeFunction" placeholder="e.g., 0.47" required>
+            </div>
+            <div class="form-group">
+                <label for="Age">Age</label>
+                <input type="number" step="1" name="Age" id="Age" placeholder="e.g., 33" required>
+            </div>
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+</body>
+</html>
