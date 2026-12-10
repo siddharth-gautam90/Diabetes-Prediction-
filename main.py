@@ -85,7 +85,7 @@ conf_mat
 true_positive = conf_mat[0][0]
 false_positive = conf_mat[0][1] 
 false_negative = conf_mat[1][0] 
-true_negative = conf_mat[0][0] 
+true_negative = conf_mat[1][1] 
 
 accuracy = (true_positive + true_negative)/(true_positive + false_positive + true_negative + false_negative)
 accuracy
